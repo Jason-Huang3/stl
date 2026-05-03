@@ -6,27 +6,39 @@
 #include <cctype>
 using namespace std;
 
+class invalidCharacterException {
+
+};
+
+class invalidRangeException {
+
+};
+
 char character(char, int);
 
 int main() {
     try {
-        char output = character('a', 1);
+        char output = character('A', 32);
         cout << output;
     }
-    catch (string invalidCharacterException) {
-        cout << "temp";
+    catch (invalidCharacterException) {
+        cout << "Character not a letter.";
+    }
+    catch (invalidRangeException) {
+        cout << "Character after offset is not a letter or does not match case with starting letter.";
     }
     return 0;
 }
 
 char character(char start, int offset) {
     if(isalpha(start) == 0) {
-        string invalidCharacterException = "Character not a letter.";
-        throw invalidCharacterException;
+        throw invalidCharacterException();
     }
-    if(isalpha(start+offset)) {
-        string invalidRangeException = "Character after offset is not a letter";
-        throw invalidRangeException;
+    if(isalpha(start+offset) == 0) {
+        throw invalidRangeException();
+    }
+    if(((isupper(start) == 0) and (isupper(start+offset) != 0)) or ((islower(start) == 0) and (islower(start+offset) != 0))) {
+        throw invalidRangeException();
     }
     return (start+offset);
 }
